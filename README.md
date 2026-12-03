@@ -6,9 +6,9 @@ It uses Python's standard library at runtime and supports 1 to 20 parallel worke
 
 ## Install with pipx
 
-### Kali Linux, Debian, and WSL
+Install pipx with Python 3.11 or newer. The package manager commands below also install Git, which is needed to clone the repository.
 
-Install Git and pipx, then add pipx's app directory to `PATH`:
+### Kali Linux, Debian, and Ubuntu
 
 ~~~sh
 sudo apt update
@@ -16,7 +16,39 @@ sudo apt install git pipx
 pipx ensurepath
 ~~~
 
-Close and reopen the terminal so the updated `PATH` is available. Then clone RouteSift and install it:
+### Fedora
+
+~~~bash
+sudo dnf install git pipx
+pipx ensurepath
+~~~
+
+### macOS
+
+Install [Homebrew](https://brew.sh/) first if it is not already installed, then run:
+
+~~~bash
+brew install git pipx
+pipx ensurepath
+~~~
+
+### Windows PowerShell
+
+Install Python 3.11 or newer from [python.org](https://www.python.org/downloads/) if needed. Install Git with `winget` (or use the [Git for Windows installer](https://git-scm.com/install/windows)):
+
+~~~powershell
+winget install --id Git.Git -e --source winget
+py -m pip install --user pipx
+py -m pipx ensurepath
+~~~
+
+Close and reopen the terminal after `pipx ensurepath` so the updated `PATH` takes effect. Other Linux distributions should install Git and pipx with their package manager; see the [official pipx installation guide](https://pipx.pypa.io/stable/how-to/install-pipx.html) for distribution-specific options.
+
+For WSL, use the instructions for the Linux distribution installed inside WSL. If Python came from the Microsoft Store on Windows, replace `py` in the commands above with `python3`.
+
+### Clone and install RouteSift
+
+Once Git and pipx are installed, run these commands from a terminal:
 
 ~~~sh
 git clone https://github.com/RWPenT/RouteSift.git
@@ -25,7 +57,7 @@ pipx install .
 routesift
 ~~~
 
-After installation, `routesift` is available from any directory. For other operating systems, install pipx using its official instructions, then run `pipx install .` from the cloned RouteSift directory.
+After installation, `routesift` is available from any directory.
 
 ## Install from a checkout
 
