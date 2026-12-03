@@ -18,7 +18,7 @@ def wordlists_dir() -> Path:
     override = os.environ.get("ROUTESIFT_WORDLIST_DIR")
     if override:
         return Path(override).expanduser().resolve()
-    return Path(__file__).resolve().parents[2] / "wordlists"
+    return Path(__file__).resolve().parent / "data" / "wordlists"
 
 
 def resolve_wordlist(mode: str, custom_path: str | None = None) -> Path:

@@ -4,6 +4,19 @@ RouteSift is a cross-platform Python command-line tool for authorized directory 
 
 It uses Python's standard library at runtime and supports 1 to 20 parallel workers, with 10 workers by default. A pause can be set globally between request starts; Enter keeps the pause at zero seconds.
 
+## Install with pipx
+
+Install pipx for your operating system and make sure its app directory is on `PATH`. If needed, run `pipx ensurepath` and open a new terminal.
+
+From a cloned RouteSift checkout, install the command and its bundled wordlists with:
+
+~~~sh
+pipx install .
+routesift
+~~~
+
+After installation, `routesift` is available from any directory.
+
 ## Install from a checkout
 
 Use Python 3.10 or newer.
@@ -32,7 +45,7 @@ After installing the project in editable mode, `python -m routesift` from the re
 
 ## Directory Search
 
-Enter a base URL, then select any number of extension wordlists, API routes, or JSON paths. Press Enter at the wordlist prompt to use only wordlists/directories.txt. When additional lists are selected, RouteSift scans directories.txt and each selected list under wordlists/file_paths/.
+Enter a base URL, then select any number of extension wordlists, API routes, or JSON paths. Press Enter at the wordlist prompt to use only src/routesift/data/wordlists/directories.txt. When additional lists are selected, RouteSift scans directories.txt and each selected list under src/routesift/data/wordlists/file_paths/.
 
 The status filter accepts individual codes such as 403 and groups such as 3xx or 4xx. Press Enter to display every HTTP response code. Redirects are shown without following them.
 
@@ -40,12 +53,12 @@ The parallel worker prompt accepts 1 to 20; press Enter to use 10. Choose 1 for 
 
 ## Subdomain Search
 
-Enter a domain name. RouteSift checks candidate names from wordlists/subdomains.txt using the operating system's DNS resolver. The same 1 to 20 worker setting applies to DNS lookups. Before scanning, it checks three random names to identify possible wildcard DNS; matching results are labeled as possible wildcard rather than hidden.
+Enter a domain name. RouteSift checks candidate names from src/routesift/data/wordlists/subdomains.txt using the operating system's DNS resolver. The same 1 to 20 worker setting applies to DNS lookups. Before scanning, it checks three random names to identify possible wildcard DNS; matching results are labeled as possible wildcard rather than hidden.
 
 The progress display shows the completed count, percentage, and estimated remaining time. ETA uses the observed completion rate, which reflects the worker count and selected pause.
 
 ## Wordlist sources
 
-Imported wordlist sources, filtering notes, and license notices are documented in wordlists/SOURCES.md and wordlists/licenses/.
+Imported wordlist sources, filtering notes, and license notices are documented in src/routesift/data/wordlists/SOURCES.md and src/routesift/data/wordlists/licenses/.
 
 Run scans only against domains and systems you own or have permission to assess.

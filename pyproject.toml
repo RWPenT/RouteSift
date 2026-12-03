@@ -18,3 +18,11 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+routesift = [
+    "data/wordlists/*.txt",
+    "data/wordlists/*.md",
+    "data/wordlists/file_paths/*.txt",
+    "data/wordlists/licenses/*.txt",
+]
