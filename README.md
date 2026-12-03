@@ -6,16 +6,26 @@ It uses Python's standard library at runtime and supports 1 to 20 parallel worke
 
 ## Install with pipx
 
-Install pipx for your operating system and make sure its app directory is on `PATH`. If needed, run `pipx ensurepath` and open a new terminal.
+### Kali Linux, Debian, and WSL
 
-From a cloned RouteSift checkout, install the command and its bundled wordlists with:
+Install Git and pipx, then add pipx's app directory to `PATH`:
 
 ~~~sh
+sudo apt update
+sudo apt install git pipx
+pipx ensurepath
+~~~
+
+Close and reopen the terminal so the updated `PATH` is available. Then clone RouteSift and install it:
+
+~~~sh
+git clone https://github.com/RWPenT/RouteSift.git
+cd RouteSift
 pipx install .
 routesift
 ~~~
 
-After installation, `routesift` is available from any directory.
+After installation, `routesift` is available from any directory. For other operating systems, install pipx using its official instructions, then run `pipx install .` from the cloned RouteSift directory.
 
 ## Install from a checkout
 
